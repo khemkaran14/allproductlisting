@@ -28,7 +28,8 @@ Open http://localhost:3000. The admin panel is at http://localhost:3000/admin (i
 3. **Email (recommended)**: set the `SMTP_*` variables so buyers get their download link by email.
 4. **Hosting**: any Node 20+ host **with a persistent disk**, because products, orders and files live in `DATA_DIR`:
    - **Render**: push this repo, choose "New → Blueprint" (uses `render.yaml`), and fill in the secret env vars.
-   - **Railway / Fly.io / a VPS**: use the `Dockerfile` and mount a volume at `/data`.
+   - **Hostinger VPS**: step-by-step guide in [`deploy/HOSTINGER.md`](deploy/HOSTINGER.md).
+   - **Railway / Fly.io / other VPS**: use the `Dockerfile` and mount a volume at `/data`.
    - Vercel/Netlify-style serverless hosts will **not** work (they have no persistent disk).
 5. Set `BASE_URL` to your real domain, set a strong `ADMIN_PASSWORD`, then upload your PDFs and covers in `/admin`.
 6. **Backups**: copy the `DATA_DIR` folder regularly. It holds everything (`db.json` + `uploads/`).

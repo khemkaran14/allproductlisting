@@ -1,0 +1,19 @@
+# /etc/systemd/system/shop.service
+[Unit]
+Description=Digital Shelf store (shop.livelifetricks.com)
+After=network.target
+
+[Service]
+Type=simple
+User=shop
+WorkingDirectory=/var/www/shop
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/shop
+
+[Install]
+WantedBy=multi-user.target
