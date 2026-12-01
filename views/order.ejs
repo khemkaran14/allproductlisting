@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<div class="wrap narrow">
+  <% if (order.status === 'paid') { %>
+    <div class="success-hero">
+      <div class="check" aria-hidden="true">✓</div>
+      <h1>Thank you<%= order.name ? ', ' + order.name.split(' ')[0] : '' %>!</h1>
+      <p>Your files are unlocked. <strong>Bookmark this page</strong> — it's your private download link<%= order.emailSent ? ', and we\'ve emailed it to ' + order.email : '' %>.</p>
+    </div>
+  <% } else { %>
+    <div class="success-hero pending">
+      <div class="check" aria-hidden="true">…</div>
+      <h1>Waiting for payment</h1>
+      <p>Your files unlock as soon as the payment is confirmed. If you've already paid, refresh this page in a minute.</p>
+    </div>
+  <% } %>
+
+  <div class="order-box">
+    <div class="order-head">
+      <div><span class="muted small">Order</span><strong><%= order.id %></strong></div>
+      <div><span class="muted small">Date</span><strong><%= formatDate(order.paidAt || order.createdAt) %></strong></div>
+      <div><span class="muted small">Total</span><strong><%= formatPrice(order.amount) %></strong></div>
+    </div>
+    <ul class="downloads">
+      <% items.forEach(i => { %>
+        <li>
+          <div class="dl-cover"><% if (i.product) { %><%- include('partials/cover', { p: i.product }) %><% } %></div>
+          <div class="dl-info">
+            <strong><%= i.title %></strong>
+            <% if (order.status === 'paid') { %><small class="muted"><%= Math.max(0, maxDownloads - i.used) %> of <%= maxDownloads %> downloads left</small><% } %>
+          </div>
+          <% if (order.status !== 'paid') { %>
+            <span class="btn btn-sm btn-ghost" aria-disabled="true">🔒 Locked</span>
+          <% } else if (!i.available) { %>
+            <span class="muted small">Unavailable — contact us</span>
+          <% } else if (i.used >= maxDownloads) { %>
+            <span class="muted small">Limit reached</span>
+          <% } else { %>
+            <a class="btn btn-sm" href="/download/<%= order.token %>/<%= i.productId %>">Download</a>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+  <p class="center"><a class="link" href="/">← Continue shopping</a></p>
+</div>
+<% if (order.status === 'paid') { %><script>try { localStorage.removeItem('cart') } catch (e) {}</script><% } %>
+<%- include('partials/footer') %>

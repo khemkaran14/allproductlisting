@@ -1,0 +1,19 @@
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong><%= config.storeName %></strong>
+        <p>Digital books, guides and printables by <%= config.ownerName %>.</p>
+      </div>
+      <ul class="trust">
+        <li>Secure checkout</li>
+        <li>Instant download after payment</li>
+        <li>Re-download any time from your order link</li>
+      </ul>
+      <p class="fine">© <%= year %> <%= config.ownerName %>. All products are digital — nothing is shipped.<% if (config.supportEmail) { %> Questions? <a href="mailto:<%= config.supportEmail %>"><%= config.supportEmail %></a><% } %></p>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/js/site.js"></script>
+</body>
+</html>

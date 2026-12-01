@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="wrap tiny">
+  <h1>Find my downloads</h1>
+  <p class="muted">Enter the order ID from your confirmation page or email, and the email you used at checkout.</p>
+  <form class="panel form" method="post" action="/orders">
+    <label>Order ID<input name="orderId" placeholder="ORD-XXXXXXXX" value="<%= values.orderId || '' %>" required></label>
+    <label>Email<input name="email" type="email" value="<%= values.email || '' %>" required></label>
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <button class="btn btn-block" type="submit">Open my order</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

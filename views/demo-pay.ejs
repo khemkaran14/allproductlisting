@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<div class="wrap tiny">
+  <div class="notice">Test mode — this simulates a successful payment. It is disabled in production.</div>
+  <div class="panel">
+    <h1>Test payment</h1>
+    <p>Order <strong><%= order.id %></strong> · <%= formatPrice(order.amount) %></p>
+    <ul><% order.items.forEach(i => { %><li><%= i.title %></li><% }) %></ul>
+    <form method="post"><button class="btn btn-block" type="submit">Simulate successful payment</button></form>
+  </div>
+</div>
+<%- include('partials/footer') %>

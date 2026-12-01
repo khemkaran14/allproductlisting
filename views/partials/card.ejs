@@ -1,0 +1,24 @@
+<% const buyable = isPurchasable(p); %>
+<article class="card">
+  <a class="card-cover" href="/product/<%= p.slug %>">
+    <%- include('cover', { p }) %>
+    <% if (p.status === 'coming_soon') { %><span class="badge badge-soon">Coming soon</span>
+    <% } else if (p.comparePrice && p.comparePrice > p.price) { %><span class="badge badge-sale">-<%= Math.round((1 - p.price / p.comparePrice) * 100) %>%</span><% } %>
+  </a>
+  <div class="card-body">
+    <span class="card-cat"><%= p.category %></span>
+    <h3 class="card-title"><a href="/product/<%= p.slug %>"><%= p.title %></a></h3>
+    <% if (p.subtitle) { %><p class="card-sub"><%= p.subtitle %></p><% } %>
+    <div class="card-foot">
+      <div class="price">
+        <strong><%= formatPrice(p.price) %></strong>
+        <% if (p.comparePrice && p.comparePrice > p.price) { %><s><%= formatPrice(p.comparePrice) %></s><% } %>
+      </div>
+      <% if (buyable) { %>
+        <button class="btn btn-sm" type="button" data-add-to-cart="<%= p.id %>">Add to cart</button>
+      <% } else { %>
+        <span class="muted small"><%= p.status === 'coming_soon' ? 'Coming soon' : 'Available soon' %></span>
+      <% } %>
+    </div>
+  </div>
+</article>

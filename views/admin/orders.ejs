@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<%- include('_nav') %>
+<div class="wrap admin">
+  <div class="admin-head"><h1>Orders</h1></div>
+  <div class="filters">
+    <nav class="chips">
+      <% [['', 'All'], ['paid', 'Paid'], ['pending', 'Pending'], ['failed', 'Failed']].forEach(([val, l]) => { %>
+        <a class="chip <%= status === val ? 'active' : '' %>" href="/admin/orders<%= val ? '?status=' + val : '' %>"><%= l %></a>
+      <% }) %>
+    </nav>
+    <form class="search" method="get">
+      <% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
+      <input type="search" name="q" value="<%= q %>" placeholder="Order ID, name or email">
+    </form>
+  </div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% orders.forEach(o => { %>
+        <tr>
+          <td><strong><%= o.id %></strong><br><small class="muted"><%= formatDate(o.createdAt) %></small></td>
+          <td><%= o.name %><br><small class="muted"><%= o.email %></small></td>
+          <td><% o.items.forEach(i => { %><div><%= i.title %> <small class="muted">· <%= formatPrice(i.price) %> · <%= (o.downloads || {})[i.productId] || 0 %> dl</small></div><% }) %></td>
+          <td><%= formatPrice(o.amount) %><br><small class="muted"><%= o.paymentMethod || '' %></small></td>
+          <td><span class="pill pill-<%= o.status %>"><%= o.status %></span></td>
+          <td class="actions">
+            <button class="btn btn-sm btn-ghost" type="button" data-copy="<%= baseUrl %>/order/<%= o.token %>">Copy link</button>
+            <% if (o.status !== 'paid') { %>
+              <form method="post" action="/admin/orders/<%= o.id %>/mark-paid" onsubmit="return confirm('Mark <%= o.id %> as paid and unlock the files?')"><button class="btn btn-sm" type="submit">Mark paid</button></form>
+            <% } else { %>
+              <form method="post" action="/admin/orders/<%= o.id %>/reset-downloads"><button class="btn btn-sm btn-ghost" type="submit">Reset downloads</button></form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (!orders.length) { %><tr><td colspan="6" class="muted center">No orders yet.</td></tr><% } %>
+    </tbody>
+  </table></div>
+</div>
+<%- include('../partials/footer') %>

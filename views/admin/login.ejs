@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<div class="wrap tiny">
+  <form class="panel form" method="post" action="/admin/login">
+    <h1>Admin login</h1>
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <button class="btn btn-block" type="submit">Log in</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

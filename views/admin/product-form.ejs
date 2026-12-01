@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+<%- include('_nav') %>
+<div class="wrap admin">
+  <div class="admin-head">
+    <h1><%= product ? 'Edit product' : 'New product' %></h1>
+    <% if (product) { %><a class="link" href="/product/<%= product.slug %>" target="_blank" rel="noopener">View in shop ↗</a><% } %>
+  </div>
+
+  <% if (errors.length) { %><div class="notice error"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+
+  <form class="product-form" method="post" enctype="multipart/form-data" action="<%= product ? '/admin/products/' + product.id : '/admin/products' %>">
+    <div class="form-grid">
+      <div class="col-main">
+        <section class="panel form">
+          <h2>Details</h2>
+          <label>Title *<input name="title" value="<%= v.title || '' %>" required maxlength="200"></label>
+          <label>Subtitle<input name="subtitle" value="<%= v.subtitle || '' %>" maxlength="300" placeholder="One line that sells it"></label>
+          <div class="row">
+            <label>Category *
+              <select name="category" data-category-select>
+                <% categories.forEach(c => { %><option <%= v.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+                <option value="__new" <%= !categories.length ? 'selected' : '' %>>+ New category…</option>
+              </select>
+            </label>
+            <label data-new-category <%= categories.length ? 'hidden' : '' %>>New category name<input name="newCategory" maxlength="60"></label>
+          </div>
+          <label>Description<textarea name="description" rows="8" placeholder="Leave a blank line between paragraphs."><%= v.description || '' %></textarea></label>
+          <label>What's inside <small>(one bullet per line)</small><textarea name="highlights" rows="5"><%= (v.highlights || []).join('\n') %></textarea></label>
+        </section>
+
+        <section class="panel form">
+          <h2>Files</h2>
+          <div class="file-block">
+            <label>🔒 Product file <small>(PDF, ZIP or EPUB — locked until purchase)</small><input type="file" name="file" accept=".pdf,.zip,.epub"></label>
+            <% if (product && product.file) { %>
+              <p class="current">Current: <strong><%= product.file.original %></strong> · <%= formatBytes(product.file.size) %> · uploaded <%= formatDate(product.file.uploadedAt) %>. Uploading a new file replaces it — past buyers get the new version.</p>
+            <% } else { %><p class="current warn">No file yet — customers can't buy this until you upload one.</p><% } %>
+          </div>
+          <div class="file-block">
+            <label>Free sample <small>(optional PDF, public — e.g. first 10 pages)</small><input type="file" name="preview" accept=".pdf"></label>
+            <% if (product && product.preview) { %><p class="current"><a href="/uploads/<%= product.preview %>" target="_blank" rel="noopener">Current sample</a> · <label class="inline"><input type="checkbox" name="removePreview"> remove</label></p><% } %>
+          </div>
+        </section>
+
+        <section class="panel form">
+          <h2>Images</h2>
+          <div class="cover-row">
+            <div class="cover-preview" data-cover-preview><%- include('../partials/cover', { p: { ...v, title: v.title || 'Your title', category: v.category || 'Category' } }) %></div>
+            <div>
+              <label>Cover / thumbnail <small>(JPG, PNG or WebP · portrait 3:4 looks best)</small><input type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/gif" data-cover-input></label>
+              <% if (product && product.cover) { %><label class="inline"><input type="checkbox" name="removeCover"> remove current cover</label><% } %>
+              <label>Placeholder colour <small>(used when there's no cover image)</small><input type="color" name="coverColor" value="<%= v.coverColor || '#3b4cca' %>"></label>
+            </div>
+          </div>
+          <label>Extra gallery images <small>(up to 8 at a time: page previews, mockups)</small><input type="file" name="images" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+          <% if (product && product.images && product.images.length) { %>
+            <div class="gallery-admin">
+              <% product.images.forEach(img => { %>
+                <label class="g-item"><img src="/uploads/<%= img %>" alt=""><span><input type="checkbox" name="removeImages" value="<%= img %>"> remove</span></label>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel form">
+          <h2>Publish</h2>
+          <label>Status
+            <select name="status">
+              <% [['published', 'Published (visible & buyable)'], ['coming_soon', 'Coming soon (visible, not buyable)'], ['draft', 'Draft (hidden)'], ['archived', 'Archived (hidden)']].forEach(([val, l]) => { %>
+                <option value="<%= val %>" <%= v.status === val ? 'selected' : '' %>><%= l %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label class="inline"><input type="checkbox" name="featured" <%= v.featured ? 'checked' : '' %>> Featured (shown first)</label>
+          <button class="btn btn-block" type="submit"><%= product ? 'Save changes' : 'Create product' %></button>
+        </section>
+        <section class="panel form">
+          <h2>Pricing (<%= config.currency %>)</h2>
+          <label>Price * <small>(0 = free download)</small><input name="price" type="number" min="0" step="0.01" value="<%= v.price ?? '' %>" required></label>
+          <label>Original price <small>(optional, shown struck through)</small><input name="comparePrice" type="number" min="0" step="0.01" value="<%= v.comparePrice ?? '' %>"></label>
+        </section>
+        <section class="panel form">
+          <h2>Info</h2>
+          <label>Format<input name="format" value="<%= v.format || '' %>" list="formats"></label>
+          <datalist id="formats"><option>PDF eBook</option><option>Printable PDF</option><option>Cheat sheet (PDF)</option><option>ZIP bundle</option><option>EPUB</option></datalist>
+          <label>Pages<input name="pages" type="number" min="0" step="1" value="<%= v.pages ?? '' %>"></label>
+          <label>Language<input name="language" value="<%= v.language || '' %>"></label>
+          <label>URL slug <small>(optional)</small><input name="slug" value="<%= v.slug || '' %>" pattern="[a-z0-9-]*"></label>
+        </section>
+      </aside>
+    </div>
+  </form>
+
+  <% if (product) { %>
+    <form method="post" action="/admin/products/<%= product.id %>/delete" class="danger-zone" onsubmit="return confirm('Delete this product? If it has been sold it will be archived instead, so buyers keep access.')">
+      <button class="btn btn-sm btn-danger" type="submit">Delete product</button>
+    </form>
+  <% } %>
+</div>
+<script src="/static/js/admin.js" defer></script>
+<%- include('../partials/footer') %>

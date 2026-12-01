@@ -1,0 +1,22 @@
+<%- include('head') %>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><%= config.storeName %></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Shop</a>
+        <a href="/orders" class="<%= currentPath === '/orders' ? 'active' : '' %>">My orders</a>
+        <% if (isAdmin) { %><a href="/admin">Admin</a><% } %>
+        <a href="/cart" class="cart-link" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+          <span>Cart</span>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">

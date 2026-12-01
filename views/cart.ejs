@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<div class="wrap narrow">
+  <h1>Your cart</h1>
+  <div class="cart-layout">
+    <div>
+      <div id="cart-items" class="cart-items"><p class="muted">Loading…</p></div>
+    </div>
+    <aside class="summary" id="cart-summary" hidden>
+      <h2>Checkout</h2>
+      <form id="checkout-form" novalidate>
+        <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email <small>(your download link is sent here)</small><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <div class="total-row"><span>Total</span><strong id="cart-total"></strong></div>
+        <button class="btn btn-lg btn-block" type="submit" id="pay-btn">Pay securely</button>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <p class="muted small center">
+          <% if (razorpay) { %>Payments by Razorpay — UPI, cards, net banking & wallets.<% } else if (demo) { %>Test mode: no real payment will be taken.<% } else { %>Online payment is being set up.<% } %>
+        </p>
+      </form>
+    </aside>
+  </div>
+</div>
+<% if (razorpay) { %><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><% } %>
+<script>window.STORE_CURRENCY = <%- JSON.stringify(config.currency).replace(/</g, "\\u003c") %>; window.STORE_LOCALE = <%- JSON.stringify(config.locale).replace(/</g, "\\u003c") %>;</script>
+<script src="/static/js/cart-page.js" defer></script>
+<%- include('partials/footer') %>

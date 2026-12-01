@@ -1,0 +1,77 @@
+<%- include('partials/header') %>
+<div class="wrap product-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Shop</a> / <a href="/?category=<%= slugify(p.category) %>#shop"><%= p.category %></a> / <span><%= p.title %></span></nav>
+  <% if (p.status !== 'published' && p.status !== 'coming_soon') { %><div class="notice">Admin preview — this product is <strong><%= p.status %></strong> and hidden from customers.</div><% } %>
+
+  <div class="product">
+    <div class="gallery">
+      <div class="gallery-main" data-gallery-main>
+        <%- include('partials/cover', { p }) %>
+        <span class="lock-ribbon">🔒 Locked</span>
+      </div>
+      <% const shots = [p.cover, ...(p.images || [])].filter(Boolean); %>
+      <% if (shots.length > 1) { %>
+        <div class="thumbs">
+          <% shots.forEach((img, i) => { %>
+            <button type="button" class="thumb <%= i === 0 ? 'active' : '' %>" data-thumb="/uploads/<%= img %>" aria-label="Show image <%= i + 1 %>"><img src="/uploads/<%= img %>" alt="" loading="lazy"></button>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="info">
+      <span class="card-cat"><%= p.category %></span>
+      <h1><%= p.title %></h1>
+      <% if (p.subtitle) { %><p class="subtitle"><%= p.subtitle %></p><% } %>
+      <p class="by">by <%= config.ownerName %></p>
+
+      <div class="price price-lg">
+        <strong><%= formatPrice(p.price) %></strong>
+        <% if (p.comparePrice && p.comparePrice > p.price) { %><s><%= formatPrice(p.comparePrice) %></s><span class="save">Save <%= Math.round((1 - p.price / p.comparePrice) * 100) %>%</span><% } %>
+      </div>
+
+      <ul class="meta">
+        <li><span>Format</span><%= p.format || 'PDF' %></li>
+        <% if (p.pages) { %><li><span>Pages</span><%= p.pages %></li><% } %>
+        <% if (p.language) { %><li><span>Language</span><%= p.language %></li><% } %>
+        <% if (p.file && p.file.size) { %><li><span>File size</span><%= formatBytes(p.file.size) %></li><% } %>
+      </ul>
+
+      <% if (purchasable) { %>
+        <div class="buy">
+          <button class="btn btn-lg" type="button" data-buy-now="<%= p.id %>"><%= p.price > 0 ? 'Buy now' : 'Get it free' %></button>
+          <button class="btn btn-lg btn-ghost" type="button" data-add-to-cart="<%= p.id %>">Add to cart</button>
+        </div>
+      <% } else { %>
+        <div class="buy"><button class="btn btn-lg" disabled><%= p.status === 'coming_soon' ? 'Coming soon' : 'Available soon' %></button></div>
+      <% } %>
+
+      <div class="locked-box">
+        <strong>🔒 The full file is locked</strong>
+        <p>Pay once through secure checkout and it unlocks immediately. You get a private download link (also emailed to you) that works up to <%= config.maxDownloads %> times.</p>
+        <% if (p.preview) { %><a class="link" href="/uploads/<%= p.preview %>" target="_blank" rel="noopener">Read a free sample (PDF) →</a><% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <section>
+      <h2>About this <%= /printable/i.test(p.format || '') ? 'printable' : 'book' %></h2>
+      <div class="prose"><%- richText(p.description) %></div>
+    </section>
+    <% if (p.highlights && p.highlights.length) { %>
+      <section>
+        <h2>What's inside</h2>
+        <ul class="ticks"><% p.highlights.forEach(h => { %><li><%= h %></li><% }) %></ul>
+      </section>
+    <% } %>
+  </div>
+
+  <% if (related.length) { %>
+    <section class="related">
+      <h2>More in <%= p.category %></h2>
+      <div class="grid"><% related.forEach(r => { %><%- include('partials/card', { p: r }) %><% }) %></div>
+    </section>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

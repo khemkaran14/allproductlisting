@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<%- include('_nav') %>
+<div class="wrap admin">
+  <div class="admin-head">
+    <h1>Products</h1>
+    <a class="btn" href="/admin/products/new">+ New product</a>
+  </div>
+  <nav class="chips">
+    <% [['', 'All active'], ['published', 'Published'], ['coming_soon', 'Coming soon'], ['draft', 'Drafts'], ['archived', 'Archived']].forEach(([v, l]) => { %>
+      <a class="chip <%= status === v ? 'active' : '' %>" href="/admin/products<%= v ? '?status=' + v : '' %>"><%= l %></a>
+    <% }) %>
+  </nav>
+  <div class="table-wrap"><table class="table products-table">
+    <thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>File</th><th>Sales</th><th></th></tr></thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr>
+          <td class="mini-cover"><%- include('../partials/cover', { p }) %></td>
+          <td><a href="/admin/products/<%= p.id %>/edit"><strong><%= p.title %></strong></a><% if (p.featured) { %> <span class="pill">★ featured</span><% } %></td>
+          <td><%= p.category %></td>
+          <td><%= formatPrice(p.price) %></td>
+          <td><span class="pill pill-<%= p.status %>"><%= p.status.replace('_', ' ') %></span></td>
+          <td><%= p.file ? '✅ ' + formatBytes(p.file.size) : '— missing' %></td>
+          <td><%= p.sales || 0 %></td>
+          <td class="actions"><a class="btn btn-sm btn-ghost" href="/admin/products/<%= p.id %>/edit">Edit</a> <a class="btn btn-sm btn-ghost" href="/product/<%= p.slug %>" target="_blank" rel="noopener">View</a></td>
+        </tr>
+      <% }) %>
+      <% if (!products.length) { %><tr><td colspan="8" class="muted center">Nothing here.</td></tr><% } %>
+    </tbody>
+  </table></div>
+</div>
+<%- include('../partials/footer') %>

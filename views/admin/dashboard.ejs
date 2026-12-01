@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<%- include('_nav') %>
+<div class="wrap admin">
+  <div class="admin-head"><h1>Dashboard</h1><a class="btn" href="/admin/products/new">+ New product</a></div>
+  <div class="stats">
+    <div class="stat"><span>Revenue</span><strong><%= formatPrice(stats.revenue) %></strong></div>
+    <div class="stat"><span>Paid orders</span><strong><%= stats.orders %></strong></div>
+    <div class="stat"><span>Products</span><strong><%= stats.products %></strong></div>
+    <div class="stat"><span>Ready to buy</span><strong><%= stats.live %></strong></div>
+  </div>
+
+  <% if (missingFiles.length) { %>
+    <section class="panel">
+      <h2>⚠️ <%= missingFiles.length %> published product<%= missingFiles.length > 1 ? 's' : '' %> without a file</h2>
+      <p class="muted">Customers see these as “Available soon” and cannot buy them until you upload the PDF.</p>
+      <ul class="todo">
+        <% missingFiles.forEach(p => { %><li><a href="/admin/products/<%= p.id %>/edit"><%= p.title %></a> <span class="muted small"><%= p.category %></span></li><% }) %>
+      </ul>
+    </section>
+  <% } %>
+
+  <section class="panel">
+    <div class="admin-head"><h2>Recent orders</h2><a class="link" href="/admin/orders">All orders →</a></div>
+    <% if (!recent.length) { %><p class="muted">No orders yet.</p><% } else { %>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <% recent.forEach(o => { %>
+            <tr><td><%= o.id %><br><small class="muted"><%= formatDate(o.createdAt) %></small></td><td><%= o.name %><br><small class="muted"><%= o.email %></small></td><td><%= o.items.map(i => i.title).join(', ') %></td><td><%= formatPrice(o.amount) %></td><td><span class="pill pill-<%= o.status %>"><%= o.status %></span></td></tr>
+          <% }) %>
+        </tbody>
+      </table></div>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

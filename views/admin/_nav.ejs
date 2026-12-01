@@ -1,0 +1,12 @@
+<div class="admin-bar">
+  <div class="wrap admin-bar-inner">
+    <nav>
+      <a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">Dashboard</a>
+      <a href="/admin/products" class="<%= currentPath.startsWith('/admin/products') ? 'active' : '' %>">Products</a>
+      <a href="/admin/orders" class="<%= currentPath.startsWith('/admin/orders') ? 'active' : '' %>">Orders</a>
+      <a href="/" target="_blank" rel="noopener">View shop ↗</a>
+    </nav>
+    <form method="post" action="/admin/logout"><button class="btn btn-sm btn-ghost" type="submit">Log out</button></form>
+  </div>
+</div>
+<% if (flash) { %><div class="wrap"><div class="notice ok"><%= flash %></div></div><% } %>

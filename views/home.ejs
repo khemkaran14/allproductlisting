@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Books · Guides · Printables</p>
+      <h1><%= config.tagline %></h1>
+      <p class="lead">Everything I've written and designed, in one place. No marketplaces, no middlemen — buy directly from <%= config.ownerName %> and get your PDF the moment payment clears.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lg" href="#shop">Browse <%= total %> titles</a>
+        <a class="btn btn-lg btn-ghost" href="/orders">Find my downloads</a>
+      </div>
+    </div>
+    <ul class="hero-points">
+      <li><span>🔒</span><div><strong>Locked until purchase</strong><small>Files unlock instantly after secure payment</small></div></li>
+      <li><span>⚡</span><div><strong>Instant PDF download</strong><small>No shipping, no waiting</small></div></li>
+      <li><span>♻️</span><div><strong>Re-download anytime</strong><small>Your private order link keeps working</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap shop" id="shop">
+  <div class="filters">
+    <nav class="chips" aria-label="Categories">
+      <a class="chip <%= !category ? 'active' : '' %>" href="/?<%= new URLSearchParams({ q, sort }).toString() %>#shop">All</a>
+      <% categories.forEach(c => { %>
+        <a class="chip <%= category === c.slug ? 'active' : '' %>" href="/?<%= new URLSearchParams({ category: c.slug, q, sort }).toString() %>#shop"><%= c.name %> <span><%= c.count %></span></a>
+      <% }) %>
+    </nav>
+    <form class="search" action="/#shop" method="get" role="search">
+      <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+      <input type="search" name="q" value="<%= q %>" placeholder="Search titles…" aria-label="Search">
+      <select name="sort" aria-label="Sort" onchange="this.form.submit()">
+        <option value="featured" <%= sort === 'featured' ? 'selected' : '' %>>Featured</option>
+        <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: low to high</option>
+        <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: high to low</option>
+      </select>
+    </form>
+  </div>
+
+  <% if (!products.length) { %>
+    <div class="empty"><p>No products match <% if (q) { %>“<%= q %>”<% } %>.</p><a class="btn" href="/#shop">Show everything</a></div>
+  <% } else { %>
+    <div class="grid">
+      <% products.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>
