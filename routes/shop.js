@@ -201,4 +201,15 @@ router.post('/orders', (req, res) => {
   res.redirect(`/order/${order.token}`);
 });
 
+const POLICIES = {
+  'contact': 'Contact us',
+  'terms': 'Terms & Conditions',
+  'privacy': 'Privacy Policy',
+  'refund-policy': 'Refund & Cancellation Policy',
+  'shipping-policy': 'Shipping & Delivery Policy',
+};
+for (const [slug, heading] of Object.entries(POLICIES)) {
+  router.get('/' + slug, (req, res) => res.render('policy', { title: heading, heading, page: slug }));
+}
+
 module.exports = router;

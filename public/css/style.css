@@ -214,6 +214,16 @@ label.inline input { width: auto; }
 .trust li::before { content: '✓ '; color: var(--ok); font-weight: 700; }
 .fine { grid-column: 1 / -1; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); padding-top: 16px; }
 
+/* Policy pages */
+.policy-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.policy-links a { color: var(--ink-2); font-size: .88rem; }
+.policy { padding-top: 40px; padding-bottom: 64px; max-width: 760px; }
+.policy h2 { margin-top: 1.6em; font-size: 1.2rem; }
+.policy p, .policy li { color: var(--ink-2); }
+.policy .updated { color: var(--muted); font-size: .88rem; }
+.contact-card { display: grid; gap: 12px; }
+.contact-card div span { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
 /* Admin */
 .admin-bar { background: var(--ink); color: #fff; }
 .admin-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; flex-wrap: wrap; }

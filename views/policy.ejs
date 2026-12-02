@@ -1,0 +1,86 @@
+<%- include('partials/header') %>
+<% const email = config.supportEmail; const mail = email ? `<a href="mailto:${email}">${email}</a>` : 'the email address on our Contact page'; %>
+<article class="wrap policy">
+  <h1><%= heading %></h1>
+  <p class="updated">Last updated: 1 December 2026</p>
+
+<% if (page === 'contact') { %>
+  <p>Questions about an order, a download or a product? We usually reply within 24–48 hours.</p>
+  <div class="panel contact-card">
+    <div><span>Business name</span><%= config.storeName %> (operated by <%= config.legalName %>)</div>
+    <% if (email) { %><div><span>Email</span><a href="mailto:<%= email %>"><%= email %></a></div><% } %>
+    <% if (config.supportPhone) { %><div><span>Phone</span><%= config.supportPhone %></div><% } %>
+    <% if (config.businessAddress) { %><div><span>Address</span><%= config.businessAddress %></div><% } %>
+  </div>
+  <p style="margin-top:16px">For order issues please include your <strong>order ID</strong> (it starts with ORD-) and the email you used at checkout. You can also find your downloads any time on the <a href="/orders">My orders</a> page.</p>
+
+<% } else if (page === 'terms') { %>
+  <p>These terms apply to all purchases on <%= config.storeName %> (the "Store"), operated by <%= config.legalName %>. By placing an order you agree to them.</p>
+  <h2>1. Products</h2>
+  <p>All products are digital files (PDF eBooks, guides and printables). Nothing physical is shipped. Product descriptions, page counts and sample previews are provided to help you decide before buying.</p>
+  <h2>2. Prices and payment</h2>
+  <p>Prices are shown in <%= config.currency %> and include any applicable taxes unless stated otherwise. Payments are processed securely by Razorpay; we never see or store your card, UPI or bank details.</p>
+  <h2>3. Licence</h2>
+  <p>When you buy a product you receive a personal, non-transferable licence to download, read and print it for your own (and, for printables, your household's or classroom's) use. You may not resell, share, upload, redistribute or claim the content as your own. All content remains the intellectual property of <%= config.legalName %>.</p>
+  <h2>4. Delivery and downloads</h2>
+  <p>Your files unlock immediately after payment is confirmed. Each product can be downloaded up to <%= config.maxDownloads %> times from your private order link. Please keep your order link safe and do not share it.</p>
+  <h2>5. Refunds</h2>
+  <p>Please see our <a href="/refund-policy">Refund &amp; Cancellation Policy</a>.</p>
+  <h2>6. Liability</h2>
+  <p>Our products are for educational and informational purposes. They are not professional, financial, medical or legal advice. To the extent permitted by law, our liability for any claim relating to a purchase is limited to the amount you paid for it.</p>
+  <h2>7. Changes</h2>
+  <p>We may update these terms from time to time. The version in force at the time of your purchase applies to that purchase.</p>
+  <h2>8. Governing law</h2>
+  <p>These terms are governed by the laws of India. Contact us at <%- mail %> with any questions.</p>
+
+<% } else if (page === 'privacy') { %>
+  <p>This policy explains what information <%= config.storeName %> collects and how it is used.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Order details:</strong> your name, email address, the products you bought, the amount paid and the order date.</li>
+    <li><strong>Payment information:</strong> handled entirely by Razorpay. We only receive a payment reference ID, never your card, UPI or bank details.</li>
+    <li><strong>Technical data:</strong> basic server logs (such as IP address and browser type) used for security and troubleshooting.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <ul>
+    <li>To deliver your downloads and send you your order link.</li>
+    <li>To provide customer support and prevent fraud or abuse.</li>
+    <li>To meet legal and accounting requirements.</li>
+  </ul>
+  <p>We do not sell or rent your personal information. We do not send marketing emails unless you have asked to receive them.</p>
+  <h2>Cookies</h2>
+  <p>Your cart is stored in your own browser. We do not use advertising or tracking cookies.</p>
+  <h2>Sharing</h2>
+  <p>Your data is shared only with the services needed to run the store: our payment processor (Razorpay), our email provider (to send your order link) and our hosting provider.</p>
+  <h2>Your rights</h2>
+  <p>You can ask us to access, correct or delete your personal information by writing to <%- mail %>. Some order records may need to be kept for accounting purposes.</p>
+
+<% } else if (page === 'refund-policy') { %>
+  <p>Because our products are digital files delivered instantly, they cannot be "returned" once downloaded. We still want you to be happy with your purchase, so:</p>
+  <h2>When we offer a refund</h2>
+  <ul>
+    <li>You were charged but did not receive access to your files, and we cannot fix it.</li>
+    <li>You were charged twice for the same order.</li>
+    <li>The file is damaged or substantially different from its description, and we cannot provide a working replacement.</li>
+  </ul>
+  <p>Refund requests must be made within <strong>7 days</strong> of purchase by writing to <%- mail %> with your order ID.</p>
+  <h2>When refunds are not available</h2>
+  <p>Refunds are not offered for change of mind once a file has been downloaded. Please use the free samples and product descriptions to check a product is right for you before buying.</p>
+  <h2>Cancellations</h2>
+  <p>Orders are fulfilled instantly when payment succeeds, so they cannot be cancelled afterwards. If a payment fails or is abandoned, no order is completed and no money is taken (any amount debited by your bank in that case is normally reversed automatically within 5–7 working days).</p>
+  <h2>How refunds are paid</h2>
+  <p>Approved refunds are issued to your original payment method within 5–7 working days.</p>
+
+<% } else if (page === 'shipping-policy') { %>
+  <p><%= config.storeName %> sells <strong>digital products only</strong>. Nothing is shipped physically and there are no shipping charges.</p>
+  <h2>Delivery</h2>
+  <ul>
+    <li>Delivery is instant: as soon as your payment is confirmed you are taken to a private download page.</li>
+    <li>The same download link is emailed to the address you enter at checkout.</li>
+    <li>You can find your downloads again any time on the <a href="/orders">My orders</a> page using your order ID and email.</li>
+  </ul>
+  <h2>Problems with delivery</h2>
+  <p>If you paid but do not see your download within 30 minutes, write to <%- mail %> with your order ID and we will sort it out.</p>
+<% } %>
+</article>
+<%- include('partials/footer') %>
